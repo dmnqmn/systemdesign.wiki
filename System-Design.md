@@ -17,3 +17,11 @@
 * group service保存系统中每个组中用户的所有信息。包括用户 ID、组 ID、状态、组图标、用户数量等。它连接 MySQL 数据库集群，具有多个地理分布的辅助副本multiple secondary replicas distributed geographically。还存在一个 Redis 缓存服务器来缓存来自 MySQL 服务器的数据。地理分布的副本和 Redis 缓存都有助于减少延迟reducing latency.。
 * The group message handler与the group service进行通信以检索 Group/A用户的数据。retrieve data of Group/A users
 * 群消息处理器按照与WebSocket服务器相同的流程，将消息传递给各个用户。the group message handler follows the same process as a WebSocket server
+# TinyURL
+<img width="809" alt="image" src="https://github.com/user-attachments/assets/28a7f436-36b1-4df7-9564-b8e418f2283c">
+
+* Cache：read-intensive，使用Memcached 
+* Shortening：新短链接会由application server转发到gets forwarded to（SUG），成功生成短链接后系统会将one copy back发回给用户，并将记录存入数据库，以备日后使用for future use。
+* Redirection：Application servers在收到重定向请求后，check the caching system and database是否有所需的记录。如果找到，应用服务器会将用户重定向到associated long URL。
+* Deletion：用户可以通过请求Application servers来删除记录
+# Instagram：
