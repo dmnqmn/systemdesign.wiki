@@ -1,22 +1,18 @@
-# Youtube
-<img width="938" alt="image" src="https://github.com/user-attachments/assets/d0addf42-8cb8-43a0-92d4-b49eab292588">
-<img width="798" alt="image" src="https://github.com/user-attachments/assets/670be749-95fa-440e-a117-01650c5b2bfc">
-<img width="861" alt="image" src="https://github.com/user-attachments/assets/7f419a58-b652-43c0-8bda-d4c7d7245909">
+# YouTube
+<img width="696" alt="image" src="https://github.com/user-attachments/assets/48d830b7-ab66-43ff-b2f5-b82be73c8253">
 
+* Load balancers：为了在 Web 服务器之间分配大量用户请求。
+* Web servers： Web 服务器接收用户请求并做出响应。这些服务器可视为处理用户请求的 API 服务器的接口。
+* Application server：应用程序和业务逻辑The application and business logic在应用服务器中。它们准备 Web 服务器处理最终用户查询所需的数据。
+* User and metadata storage：保存视频元数据和与用户相关的内容所需的存储必须存储在不同的存储集群中storage clusters。这是因为出于可扩展性目的，大量不太相关的数据应该解耦。 a large amount of not-so-related data should be decoupled for scalability purposes
+* Bigtable： 对于每个视频，我们都需要多个缩略图thumbnails。Bigtable 具有高吞吐量和存储键值数据的可扩展性high throughput and scalability for storing key-value data。
+* Upload storage：上传存储是临时存储temporary storage，可以存储用户上传的视频。
+* Encoders：每个上传的视频都需要压缩和转码compression and transcoding成各种格式。
+* CDN and colocation sites： CDN 和主机托管站点存储热门和中等热门内容，这些内容更靠近用户，便于访问easy access。
 # WhatsApp
-<img width="808" alt="image" src="https://github.com/user-attachments/assets/23a3b559-1944-4a1d-be46-7a6b0756ed70">
-<img width="985" alt="image" src="https://github.com/user-attachments/assets/640fe0f7-6bfc-4618-ad7b-25702b6bd541">
-<img width="893" alt="image" src="https://github.com/user-attachments/assets/7ad94f29-e340-490c-8d31-d03398d52a5a">
-<img width="957" alt="image" src="https://github.com/user-attachments/assets/e0c0186e-c953-4b17-a88b-670d120e6a99">
-
-<img width="864" alt="image" src="https://github.com/user-attachments/assets/8b9a094b-a1b0-4524-8838-9de2b3ff88a8">
-
-
-
-# Google Map
-<img width="871" alt="image" src="https://github.com/user-attachments/assets/9b5a5bff-3b8d-4d53-ad17-c0cc3c2d592a">
-<img width="787" alt="image" src="https://github.com/user-attachments/assets/0139215b-784f-4c20-9420-27477d54f809">
-<img width="781" alt="image" src="https://github.com/user-attachments/assets/7f25ee5c-895f-4aa3-9467-06e7acfd63a5">
-
-
-
+<img width="868" alt="image" src="https://github.com/user-attachments/assets/2fecec6e-a875-4a29-b572-e4423560625f">
+* 用户 A 已连接到 WebSocket 服务器，它向message service发送一条消息Group/A。
+* message service将消数据送到 Kafka。消息将保存在那里以供进一步处理。In Kafka, a group can be a topic, and the senders and receivers can be producers and consumers, respectively
+* group service保存系统中每个组中用户的所有信息。包括用户 ID、组 ID、状态、组图标、用户数量等。它连接 MySQL 数据库集群，具有多个地理分布的辅助副本multiple secondary replicas distributed geographically。还存在一个 Redis 缓存服务器来缓存来自 MySQL 服务器的数据。地理分布的副本和 Redis 缓存都有助于减少延迟reducing latency.。
+* The group message handler与the group service进行通信以检索 Group/A用户的数据。retrieve data of Group/A users
+* 群消息处理器按照与WebSocket服务器相同的流程，将消息传递给各个用户。the group message handler follows the same process as a WebSocket server
