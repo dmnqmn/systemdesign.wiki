@@ -11,6 +11,7 @@
 * CDN and colocation sites： CDN 和主机托管站点存储热门和中等热门内容，这些内容更靠近用户，便于访问easy access。
 # WhatsApp
 <img width="868" alt="image" src="https://github.com/user-attachments/assets/2fecec6e-a875-4a29-b572-e4423560625f">
+
 * 用户 A 已连接到 WebSocket 服务器，它向message service发送一条消息Group/A。
 * message service将消数据送到 Kafka。消息将保存在那里以供进一步处理。In Kafka, a group can be a topic, and the senders and receivers can be producers and consumers, respectively
 * group service保存系统中每个组中用户的所有信息。包括用户 ID、组 ID、状态、组图标、用户数量等。它连接 MySQL 数据库集群，具有多个地理分布的辅助副本multiple secondary replicas distributed geographically。还存在一个 Redis 缓存服务器来缓存来自 MySQL 服务器的数据。地理分布的副本和 Redis 缓存都有助于减少延迟reducing latency.。
