@@ -25,3 +25,4 @@
 * Redirection：Application servers在收到重定向请求后，check the caching system and database是否有所需的记录。如果找到，应用服务器会将用户重定向到associated long URL。
 * Deletion：用户可以通过请求Application servers来删除记录
 # Instagram：
+<img width="788" alt="image" src="https://github.com/user-attachments/assets/2523897b-7602-4fb6-bc99-5d52abb34071">
