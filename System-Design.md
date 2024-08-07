@@ -26,3 +26,10 @@
 * Deletion：用户可以通过请求Application servers来删除记录
 # Instagram：
 <img width="788" alt="image" src="https://github.com/user-attachments/assets/2523897b-7602-4fb6-bc99-5d52abb34071">
+
+* Push-based users: hundreds or thousands followers.
+* Pull-based users: a hundred thousand or millions followers.
+* push approach：每个用户都负责pushing the content they posted to their followers’ timelines。push the post to each follower。
+* pull approach：当用户打开 Instagram 时，首先，fetch the list of people the user follows，获取他们最近发布的照片​​，将它们存储在队列中，然后显示给用户。但这种方法响应速度较慢，因为每次用户打开 Instagram 时我们都会生成时间线timeline。Instagram is a read-heavy system。
+
+
