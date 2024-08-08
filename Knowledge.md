@@ -41,30 +41,16 @@ CDN是一组geographically distributed proxy servers。between client and the or
 3. 隔离性（Isolation）：多个事务并发执行时，每个事务的操作应该与其他事务隔离
 4. 持久性（Durability）：指一旦事务提交成功，其所做的修改将永久保存在数据库中，即使系统发生故障或重启，数据也不会丢失
 
+* 数据库复制（Replication）：
+1. 同步复制（synchronous replication）
+2. 异步复制（asynchronous replication）
+是否等待辅助节点的返回。
+
 # 非关系型数据库
 1. 键值存储（Key-Value Store）：Amazon DynamoDB、Redis 和 Memcached DB
 2. 文档数据库（Document Store）：数据以文档的形式存储，文档可以是JSON、XML等格式。MongoDB 和 Google Cloud Firestore
 3. 列族存储（Columnar Family Store）：将数据存储在列中而不是行中.Cassandra、HBase、Hypertable 和 Amazon SimpleDB
 4. 图数据库（Graph Database）：数据以图（节点和边）的形式存储，适合处理复杂的关系数据和图结构数据。Neo4J、OrientDB 和 InfiniteGraph
-
-# 数据库复制（Replication）：
-1. 同步复制（synchronous replication）
-2. 异步复制（asynchronous replication）
-是否等待辅助节点的返回。
-
-# 分区或分片（partitioning or sharding）
-1. 垂直分区（Vertical partitioning）
-2. 水平分区（Horizontal partitioning）：基于键范围的分区 或 基于哈希的分区
-
-# CAP（在一个分布式系统中无法同时满足一致性、可用性和分区容错性这三个特性）
-1. 一致性（Consistency）：指系统中的所有节点在同一时间具有相同的数据。
-2. 可用性（Availability）：指系统能够保证在任何时间点都能够处理客户端的请求，即系统在遇到故障或者异常情况时，仍然能够继续提供服务。
-3. 分区容错性（Partition Tolerance）：指系统能够在面临网络分区（即网络发生分隔，节点之间无法通信）的情况下仍然能够保持正常运行。
-
-# Stateful API与Stateless API
-1. stateful:保存客户端的状态信息，这意味着服务器必须记住每个客户端的上一次请求的状态。如SOAP（Simple Object Access Protocol）（基于XML的通信协议）websocket
-2. stateless:服务器不需要记住客户端的任何先前状态。如RESTFUL API、GraphQL API（client根据自己的需求查询，只获取所需的数据，而不是整个资源。）
-* stateless优势：1.效率高（即performance性能好）2.更加灵活可以接受不同format
 
 # 缓存
 * 缓存过期策略Expiration Policy
@@ -89,6 +75,20 @@ CDN是一组geographically distributed proxy servers。between client and the or
 2. 降级策略：在缓存不可用时，系统可以降级为直接从源数据访问，保证服务的可用性。
 3. 缓存穿透保护：防止大量无效请求击穿缓存直接访问数据库，可以通过缓存空值或使用布隆过滤器。
 4. 监控和报警：实时监控缓存的使用情况和性能，一旦出现异常立即报警。
+
+# 分区或分片（partitioning or sharding）
+1. 垂直分区（Vertical partitioning）
+2. 水平分区（Horizontal partitioning）：基于键范围的分区 或 基于哈希的分区
+
+# CAP（在一个分布式系统中无法同时满足一致性、可用性和分区容错性这三个特性）
+1. 一致性（Consistency）：指系统中的所有节点在同一时间具有相同的数据。
+2. 可用性（Availability）：指系统能够保证在任何时间点都能够处理客户端的请求，即系统在遇到故障或者异常情况时，仍然能够继续提供服务。
+3. 分区容错性（Partition Tolerance）：指系统能够在面临网络分区（即网络发生分隔，节点之间无法通信）的情况下仍然能够保持正常运行。
+
+# Stateful API与Stateless API
+1. stateful:保存客户端的状态信息，这意味着服务器必须记住每个客户端的上一次请求的状态。如SOAP（Simple Object Access Protocol）（基于XML的通信协议）websocket
+2. stateless:服务器不需要记住客户端的任何先前状态。如RESTFUL API、GraphQL API（client根据自己的需求查询，只获取所需的数据，而不是整个资源。）
+* stateless优势：1.效率高（即performance性能好）2.更加灵活可以接受不同format
 
 # WebSocket
 1. WebSocket允许服务器和客户端之间的双向通信。一旦WebSocket连接建立，它将在整个会话期间保持打开状态.
