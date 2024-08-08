@@ -41,10 +41,18 @@ CDN是一组geographically distributed proxy servers。between client and the or
 3. 隔离性（Isolation）：多个事务并发执行时，每个事务的操作应该与其他事务隔离
 4. 持久性（Durability）：指一旦事务提交成功，其所做的修改将永久保存在数据库中，即使系统发生故障或重启，数据也不会丢失
 
+*  备份复制
+1. 备份（Backup）：指将数据的副本保存到一个单独的存储设备上，以防止数据丢失或损坏。
+2. 复制（Replication）：指在两个或多个存储系统之间实时同步数据。以确保在一个系统出现故障时，另一个系统可以立即接管。
+
 * 数据库复制（Replication）：
 1. 同步复制（synchronous replication）
 2. 异步复制（asynchronous replication）
 是否等待辅助节点的返回。
+
+* 分片技术（Sharding）或数据分区（Data Partitioning）将数据库表拆分成更小、更容易管理的部分。
+1. 水平分片（Horizontal Sharding）：将同一个表中的数据按行拆分到不同的数据库中。每个数据库存储表的一部分行。
+2. 垂直分片（Vertical Sharding）：将表按列拆分成多个部分，每个部分存储表的部分列。
 
 # 非关系型数据库
 1. 键值存储（Key-Value Store）：Amazon DynamoDB、Redis 和 Memcached DB
@@ -76,9 +84,10 @@ CDN是一组geographically distributed proxy servers。between client and the or
 3. 缓存穿透保护：防止大量无效请求击穿缓存直接访问数据库，可以通过缓存空值或使用布隆过滤器。
 4. 监控和报警：实时监控缓存的使用情况和性能，一旦出现异常立即报警。
 
-# 分区或分片（partitioning or sharding）
-1. 垂直分区（Vertical partitioning）
-2. 水平分区（Horizontal partitioning）：基于键范围的分区 或 基于哈希的分区
+# 消息队列（Message Queue，MQ）
+* Message包含消息头（元数据）和消息体（实际数据）
+* 生产者（Producer）：发送消息到队列的应用程序或系统。消费者（Consumer）：从队列中读取和处理消息的应用程序或系统。中间件（Broker）：管理消息队列的系统组件，负责接收、存储和分发消息
+* 常见队列：Apache Kafka、RabbitMQ
 
 # CAP（在一个分布式系统中无法同时满足一致性、可用性和分区容错性这三个特性）
 1. 一致性（Consistency）：指系统中的所有节点在同一时间具有相同的数据。
@@ -98,6 +107,9 @@ CDN是一组geographically distributed proxy servers。between client and the or
 * 连接关闭：client或server发送关闭帧。收到的一方确认并响应。
 3. 心跳机制：client和server通过心跳包（空数据帧）来保持连接状态，以防止连接因长时间没数据传输而被切断。
 
+# GraphQL
+* 客户端通过定义（Schema）查询来请求特定的数据字段，避免过多数据传输。
+* 实时更新:支持订阅（Subscriptions），允许客户端订阅特定事件，当事件发生时，服务器会推送更新到客户端，实现实时数据更新
 
 # TCP/IP 由一系列协议组成，确保数据能够从一个计算机传输到另一个计算机
 1. 应用层（Application Layer）：提供应用程序之间的通信服务，包括HTTP、FTP、SMTP、DNS等
@@ -128,10 +140,6 @@ CDN是一组geographically distributed proxy servers。between client and the or
 2. 公有 IP：在全球范围内唯一，可用于互联网通信。
 3. NAT（网络地址转换）：将私有 IP 映射为公有 IP
 
-# 水平扩展Horizontal Scaling && 垂直扩展Vertical Scaling
-* 水平扩展Horizontal Scaling：通过增加更多的服务器实例来分担负载和提升性能。
-* 垂直扩展Vertical Scaling：是指通过增加单个服务器的资源（如CPU、内存、存储）来提升性能。特点：实现简单，但容易单点出错。
-
 # gRPC(Remote Procedure Call, RPC)
 * 在分布式系统中方便地进行跨语言的通信。
 * 特性：
@@ -139,27 +147,12 @@ CDN是一组geographically distributed proxy servers。between client and the or
 2. 使用 Protocol Buffers 进行数据序列化，反序列化速度快，数据传输量小。
 3. 支持客户端到服务器、服务器到客户端的流式数据传输，适用于需要长连接、实时通信的应用场景
 
-# GraphQL
-* 客户端通过定义（Schema）查询来请求特定的数据字段，避免过多数据传输。
-* 实时更新:支持订阅（Subscriptions），允许客户端订阅特定事件，当事件发生时，服务器会推送更新到客户端，实现实时数据更新
-
-# 消息队列（Message Queue，MQ）
-* Message包含消息头（元数据）和消息体（实际数据）
-* 生产者（Producer）：发送消息到队列的应用程序或系统。消费者（Consumer）：从队列中读取和处理消息的应用程序或系统。中间件（Broker）：管理消息队列的系统组件，负责接收、存储和分发消息
-* 常见队列：Apache Kafka、RabbitMQ
-
-# 分片技术（Sharding）或数据分区（Data Partitioning）将数据库表拆分成更小、更容易管理的部分。
-* 水平分片（Horizontal Sharding）：将同一个表中的数据按行拆分到不同的数据库中。每个数据库存储表的一部分行。
-* 垂直分片（Vertical Sharding）：将表按列拆分成多个部分，每个部分存储表的部分列。
-
-# 备份复制
-* 备份（Backup）：指将数据的副本保存到一个单独的存储设备上，以防止数据丢失或损坏。
-* 复制（Replication）：指在两个或多个存储系统之间实时同步数据。以确保在一个系统出现故障时，另一个系统可以立即接管。
 
 # 微服务（Microservices）
 * 将应用程序拆分为小的、独立部署的服务，用HTTP/REST或消息队列交互
 
-# HTTPS：在HTTP的基础上添加SSL（Secure Sockets Layer）或TLS（Transport Layer Security）加密来保证数据安全性。
+# HTTPS：
+在HTTP的基础上添加SSL（Secure Sockets Layer）或TLS（Transport Layer Security）加密来保证数据安全性。
  
 
 #  二分查找
