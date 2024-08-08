@@ -7,7 +7,7 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 1. 本地 DNS 服务器会缓存查询结果，提高性能。采用TTL管理缓存。
 
 # Loader Balance
-## 功能
+* 功能
 1. Performance：每个请求可以根据LB的strategy合理can be allocated to服务器上，优化性能
 2. Availability：管理服务器池 Manages a pool of servers to provide fault tolerance
 3. Scalability：支持upscaling and downscaling，以有效处理不同的负载
@@ -18,7 +18,7 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 8. Service Discovery：监测每个系统的 the operational status 
 9. client, web sever, application sever , database 之间都可以放 load balancer
 10. Service Registration：系统在改变状态时，lb 也会知道改变的状态
-## Algorithms of load balancers
+* Algorithms of load balancers
 1. Round Robin：each request is forwarded to a server in sequence
 2. Weighted Round Robin：每个node都is assigned a weight。权重越高，请求越多。
 3. Least Connections：将请求分配到当前连接数最少的服务器
