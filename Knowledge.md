@@ -6,23 +6,24 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 * DNS 缓存
 1. 本地 DNS 服务器会缓存查询结果，提高性能。采用TTL管理缓存。
 
-# 负载均衡Balance Loader（传入的网络流量分配到多个后端服务器）
-## 主要功能
-1. 流量分配
-2. 故障转移
-3. 响应加速
-4. 会话保持：确保来自同一客户端的请求被分配到同一台后端服务器上，维护会话状态
-## 工作原理
-1. 客户端请求：客户端发送请求到负载均衡器
-2. 负载均衡策略：根据预设的策略选择一个合适的后端服务器，将请求转发给该服务器
-3. 服务器处理：选定的后端服务器处理请求并生成响应
-4. 响应返回：后端服务器将响应返回给负载均衡器，负载均衡器再将响应转发给客户端
-## 负载均衡策略
-1. 轮询（Round Robin）：依次将请求分配到每个后端服务器，简单而有效
-2. 加权轮询（Weighted Round Robin）：根据服务器的权重值分配请求，权重高的服务器接收更多的请求
-3. 最少连接数（Least Connections）：将请求分配到当前连接数最少的服务器，适用于长时间连接的场景
-4. 源IP哈希（Source IP Hash）：根据客户端IP地址的哈希值分配请求，确保同一客户端的请求总是被分配到同一台服务器
-5. 最短响应时间（Least Response Time）：将请求分配到响应时间最短的服务器，提高用户体验
+# Loader Balance
+## 功能
+1. Performance：每个请求可以根据LB的strategy合理can be allocated to服务器上，优化性能
+2. Availability：管理服务器池 Manages a pool of servers to provide fault tolerance
+3. Scalability：支持upscaling and downscaling，以有效处理不同的负载
+4. Health Check：通过heartbeats监控服务器确保正常运行
+5. TLS Termination：将 TLS/SSL encryption and decryption从后端服务器卸载Offloads，以提高性能。
+6. Traffic Forecasting：对流量预测分析，为未来的请求分配提供支持
+7. Security：通过流量过滤和速率限制来增强安全性，有效阻止DDoS attacks and other threats
+8. Service Discovery：监测每个系统的 the operational status 
+9. client, web sever, application sever , database 之间都可以放 load balancer
+10. Service Registration：系统在改变状态时，lb 也会知道改变的状态
+## Algorithms of load balancers
+1. Round Robin：each request is forwarded to a server in sequence
+2. Weighted Round Robin：每个node都is assigned a weight。权重越高，请求越多。
+3. Least Connections：将请求分配到当前连接数最少的服务器
+4. IP Hash：根据客户端IP地址的哈希值分配请求，确保同一客户端的请求总是被分配到同一台服务器
+5. Least Response Time：将请求分配到响应时间最短的服务器，提高用户体验
 
 # CDN Content Delivery Network
 * what is CDN
