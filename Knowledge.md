@@ -77,11 +77,12 @@ CDN是一组geographically distributed proxy servers。between client and the or
 3. 监控和报警Monitoring and Alerts
 
 # 消息队列（Message Queue，MQ）
-* Message包含消息头（元数据）和消息体（实际数据）
+* Message包含a header (metadata) and a body (actual data)
 * 生产者（Producer）：发送消息到队列的应用程序或系统。消费者（Consumer）：从队列中读取和处理消息的应用程序或系统。中间件（Broker）：管理消息队列的系统组件，负责接收、存储和分发消息
 * 常见队列：Apache Kafka、RabbitMQ
 
 # Pub-Sub
+是一种asynchronous service-to-service通信方法，在serverless和microservices architectures很流行。
 
 # Search
 
