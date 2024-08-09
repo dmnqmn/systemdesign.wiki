@@ -32,4 +32,27 @@
 * push approach：每个用户都负责pushing the content they posted to their followers’ timelines。push the post to each follower。
 * pull approach：当用户打开 Instagram 时，首先，fetch the list of people the user follows，获取他们最近发布的照片​​，将它们存储在队列中，然后显示给用户。但这种方法响应速度较慢，因为每次用户打开 Instagram 时我们都会生成时间线timeline。Instagram is a read-heavy system。
 
+# Google Map
+<img width="803" alt="image" src="https://github.com/user-attachments/assets/92c43839-4afe-49b5-aa8b-e781fa98181b">
+
+# Yelp
+<img width="890" alt="image" src="https://github.com/user-attachments/assets/4acb5005-4c35-4aa0-ae03-9fd6567c164b">
+
+# Uber
+<img width="962" alt="image" src="https://github.com/user-attachments/assets/0feb84e3-c461-4a8b-9d6b-9bddf3ba97e8">
+
+# Twitter
+<img width="938" alt="image" src="https://github.com/user-attachments/assets/53011667-bd72-414e-943d-2f246558c8f7">
+
+# Typeahead Suggestion
+<img width="964" alt="image" src="https://github.com/user-attachments/assets/be699f32-f495-45ce-93dd-704efed7dbb5">
+
+# Google Docs
+<img width="977" alt="image" src="https://github.com/user-attachments/assets/e887b04b-d9c4-4e5a-8431-445d28bd2cd1">
+
+# Newsfeed
+<img width="880" alt="image" src="https://github.com/user-attachments/assets/eda9a81c-beaa-4808-b58d-aa43576fdf8e">
+
+
+
 
