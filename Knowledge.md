@@ -31,39 +31,36 @@ CDN是一组geographically distributed proxy servers。between client and the or
 * 工作原理
 当用户Request通过DNS或HTTP redirected to最近的CDN edge node，如果该节点没有缓存请求的内容，fetch the content from the origin server and cache it。缓存通常使用TTL（Time To Live）来决定内容的有效期validity period
 
-# 关系型数据库&非关系型数据库
+# 关系型数据库
 * 关系型数据库特点
-1. 内在联系
+1. 内在联系inner connection
 2. read heavy :关系数据库
 * 关系型数据库的事务特性：ACID 
-1. 原子性（Atomicity）：是一个不可分割的工作单元，要么全部执行成功，要么全部执行失败回滚，不存在部分执行的情况
-2. 一致性（Consistency）：将数据库从一个一致性状态转移到另一个一致性状态。在事务开始和结束时，数据库应保持一致性。
-3. 隔离性（Isolation）：多个事务并发执行时，每个事务的操作应该与其他事务隔离
-4. 持久性（Durability）：指一旦事务提交成功，其所做的修改将永久保存在数据库中，即使系统发生故障或重启，数据也不会丢失
+1. 原子性（Atomicity）：是一个不可分割的工作单元atomic unit，要么全部执行成功，要么全部执行失败回滚，不存在部分执行的情况
+2. 一致性（Consistency）：将数据库从一个一致性状态转移到另一个一致性状态。 At any given time, the database should be in a consistent state
+3. 隔离性（Isolation）：多个事务并发执行时，they shouldn’t be affected by each other
+4. 持久性（Durability）：指一旦事务提交成功，其所做的修改 survive permanently in the database，即使系统发生故障或重启，数据也不会丢失
 
 *  备份复制
 1. 备份（Backup）：指将数据的副本保存到一个单独的存储设备上，以防止数据丢失或损坏。
-2. 复制（Replication）：指在两个或多个存储系统之间实时同步数据。以确保在一个系统出现故障时，另一个系统可以立即接管。
-
-* 数据库复制（Replication）：
-1. 同步复制（synchronous replication）
-2. 异步复制（asynchronous replication）
-是否等待辅助节点的返回。
+2. 复制（Replication）：指在两个或多个存储系统之间实时同步数据。以确保在一个系统出现故障时，另一个系统可以立即接管。分为synchronous replication和asynchronous replication是否等待辅助节点的返回。
 
 * 分片技术（Sharding）或数据分区（Data Partitioning）将数据库表拆分成更小、更容易管理的部分。
-1. 水平分片（Horizontal Sharding）：将同一个表中的数据按行拆分到不同的数据库中。每个数据库存储表的一部分行。
-2. 垂直分片（Vertical Sharding）：将表按列拆分成多个部分，每个部分存储表的部分列。
+1. Horizontal Sharding：将同一个表中的数据by rows across different databases。每个数据库存储表的一部分行。
+2. Vertical Sharding：将表按列拆分into multiple parts, with each part storing a subset of the table's columns.
 
 # 非关系型数据库
-1. 键值存储（Key-Value Store）：Amazon DynamoDB、Redis 和 Memcached DB
-2. 文档数据库（Document Store）：数据以文档的形式存储，文档可以是JSON、XML等格式。MongoDB 和 Google Cloud Firestore
-3. 列族存储（Columnar Family Store）：将数据存储在列中而不是行中.Cassandra、HBase、Hypertable 和 Amazon SimpleDB
-4. 图数据库（Graph Database）：数据以图（节点和边）的形式存储，适合处理复杂的关系数据和图结构数据。Neo4J、OrientDB 和 InfiniteGraph
+1. Key-Value Store：Amazon DynamoDB、Redis 和 Memcached DB
+2. Document Store：数据以文档的形式存储，文档可以是JSON、XML等格式。MongoDB 和 Google Cloud Firestore
+3. Columnar Family Store：将数据存储在列中而不是行中.Cassandra、HBase、Hypertable 和 Amazon SimpleDB
+4. Graph Database：数据以图（节点和边）的形式存储，适合处理复杂的关系数据和图结构数据。Neo4J、OrientDB 和 InfiniteGraph
 
 # 缓存
+* 定义
+缓存是一种temporary data storage，更快地提供数据。当请求时，it retrieves data from the cache（cache hit）并服务用户。如果数据在缓存中不可用（cache miss），则会从数据库中查询数据。
 * 缓存过期策略Expiration Policy
-1. TTL:Time to Live 每个缓存项都有一个固定的生存时间，超过这个时间后，该项会被自动移除。
-2. TTI:Time to Idle缓存项在一段时间内未被访问则会被移除。
+1. TTL:Time to Live 每个缓存项都有一个fixed lifetime，超过这个时间后，该项会被automatically removed。
+2. TTI:Time to Idle缓存项在a certain period未被访问accessed则会被移除。
 
 * 驱逐策略（Eviction Policy）驱逐策略决定哪些数据应被移除以腾出空间.
 1. LRU（Least Recently Used）：最久未使用的数据优先被移除
@@ -74,20 +71,19 @@ CDN是一组geographically distributed proxy servers。between client and the or
 1. cache与database数据一致
 2. cache之间数据一致
 
-* 何时使用缓存（When to Use Cache）
-1. 内存缓存（In-Memory Cache）：用于存储频繁访问的数据以提高访问速度。如会话管理、临时数据存储等。
-2. 临时缓存（Temporary Cache）：用于存储临时数据或中间计算结果，较短生命周期。
-
-* 缓解故障（Mitigating Failures）
-1. 缓存预热：在系统启动或高峰期之前预加载常用数据到缓存中。
-2. 降级策略：在缓存不可用时，系统可以降级为直接从源数据访问，保证服务的可用性。
-3. 缓存穿透保护：防止大量无效请求击穿缓存直接访问数据库，可以通过缓存空值或使用布隆过滤器。
-4. 监控和报警：实时监控缓存的使用情况和性能，一旦出现异常立即报警。
+* 缓存用处：
+1. 缓解故障Mitigating Failures：防止大量无效请求击穿缓存直接访问数据库
+2. 缓存预热：在系统启动 Preloading frequently used data into the cache
+3. 监控和报警Monitoring and Alerts
 
 # 消息队列（Message Queue，MQ）
 * Message包含消息头（元数据）和消息体（实际数据）
 * 生产者（Producer）：发送消息到队列的应用程序或系统。消费者（Consumer）：从队列中读取和处理消息的应用程序或系统。中间件（Broker）：管理消息队列的系统组件，负责接收、存储和分发消息
 * 常见队列：Apache Kafka、RabbitMQ
+
+# Pub-Sub
+
+# Search
 
 # CAP（在一个分布式系统中无法同时满足一致性、可用性和分区容错性这三个特性）
 1. 一致性（Consistency）：指系统中的所有节点在同一时间具有相同的数据。
