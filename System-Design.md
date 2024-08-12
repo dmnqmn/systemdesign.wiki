@@ -34,6 +34,7 @@
 
 # Google Map
 <img width="803" alt="image" src="https://github.com/user-attachments/assets/92c43839-4afe-49b5-aa8b-e781fa98181b">
+
 * Location finder：用于查找用户当前位置并在地图上显示的服务
 * Route finder：he paths between two locations
 * Navigator：keeps track of users’ journeys 并更新位置发送通知给用户
@@ -46,6 +47,7 @@
 
 # Yelp
 <img width="890" alt="image" src="https://github.com/user-attachments/assets/4acb5005-4c35-4aa0-ae03-9fd6567c164b">
+
 * Segments producer：
 
 # Uber
