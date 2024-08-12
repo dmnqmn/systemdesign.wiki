@@ -34,10 +34,19 @@
 
 # Google Map
 <img width="803" alt="image" src="https://github.com/user-attachments/assets/92c43839-4afe-49b5-aa8b-e781fa98181b">
-
+* Location finder：用于查找用户当前位置并在地图上显示的服务
+* Route finder：he paths between two locations
+* Navigator：keeps track of users’ journeys 并更新位置发送通知给用户
+* Distributed search：converting place names to latitude/longitude values
+* Area search service：它使用graph processing service找到从the source to the destination的最佳路径
+* Graph processing service：runs the shortest path algorithm
+* Database：使用图数据库如 DataStax Graph to store the graph for our design
+* Pub-sub system：当用户deviates from 建议的路径时the pub-sub pings the area search service to find a new route
+* Third-party road data：collect the road data from third-party resources
 
 # Yelp
 <img width="890" alt="image" src="https://github.com/user-attachments/assets/4acb5005-4c35-4aa0-ae03-9fd6567c164b">
+* Segments producer：
 
 # Uber
 <img width="962" alt="image" src="https://github.com/user-attachments/assets/0feb84e3-c461-4a8b-9d6b-9bddf3ba97e8">
