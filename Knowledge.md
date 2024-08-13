@@ -6,7 +6,7 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 * DNS 缓存
 1. 本地 DNS 服务器会缓存查询结果，提高性能。采用TTL管理缓存。
 
-# Loader Balance
+# Load Balancer
 * 功能
 1. Performance：每个请求可以根据LB的strategy合理can be allocated to服务器上，优化性能
 2. Availability：管理服务器池 Manages a pool of servers to provide fault tolerance
