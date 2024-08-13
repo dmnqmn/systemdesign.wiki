@@ -7,6 +7,8 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 1. 本地 DNS 服务器会缓存查询结果，提高性能。采用TTL管理缓存。
 
 # Load Balancer
+* 定义
+distributes traffic across multiple servers, preventing any single server from becoming overloaded
 * 功能
 1. Performance：每个请求可以根据LB的strategy合理can be allocated to服务器上，优化性能
 2. Availability：管理服务器池 Manages a pool of servers to provide fault tolerance
@@ -26,12 +28,12 @@ Internet’s naming service ：maps human-friendly domain names to machine-reada
 5. Least Response Time：将请求分配到响应时间最短的服务器，提高用户体验
 
 # CDN Content Delivery Network
-* what is CDN
+* concept
 CDN是一组geographically distributed proxy servers。between client and the origin server。由于网络边缘靠近最终用户，因此放置代理服务器有助于通过reducing latency and saving bandwidth。
 * 工作原理
 当用户Request通过DNS或HTTP redirected to最近的CDN edge node，如果该节点没有缓存请求的内容，fetch the content from the origin server and cache it。缓存通常使用TTL（Time To Live）来决定内容的有效期validity period
 
-# 关系型数据库
+# relational database
 * 关系型数据库特点
 1. 内在联系inner connection
 2. read heavy :关系数据库
@@ -49,14 +51,14 @@ CDN是一组geographically distributed proxy servers。between client and the or
 1. Horizontal Sharding：将同一个表中的数据by rows across different databases。每个数据库存储表的一部分行。
 2. Vertical Sharding：将表按列拆分into multiple parts, with each part storing a subset of the table's columns.
 
-# 非关系型数据库
+# non-relational database 或者 NoSQL database
 1. Key-Value Store：Amazon DynamoDB、Redis 和 Memcached DB
 2. Document Store：数据以文档的形式存储，文档可以是JSON、XML等格式。MongoDB 和 Google Cloud Firestore
 3. Columnar Family Store：将数据存储在列中而不是行中.Cassandra、HBase、Hypertable 和 Amazon SimpleDB
 4. Graph Database：数据以图（节点和边）的形式存储，适合处理复杂的关系数据和图结构数据。Neo4J、OrientDB 和 InfiniteGraph
 
 # 缓存
-* 定义
+* concept
 缓存是一种temporary data storage，更快地提供数据。当请求时，it retrieves data from the cache（cache hit）并服务用户。如果数据在缓存中不可用（cache miss），则会从数据库中查询数据。
 * 缓存过期策略Expiration Policy
 1. TTL:Time to Live 每个缓存项都有一个fixed lifetime，超过这个时间后，该项会被automatically removed。
@@ -71,22 +73,23 @@ CDN是一组geographically distributed proxy servers。between client and the or
 1. cache与database数据一致
 2. cache之间数据一致
 
-* 缓存用处：
+* cache usage：
 1. 缓解故障Mitigating Failures：防止大量无效请求击穿缓存直接访问数据库
 2. 缓存预热：在系统启动 Preloading frequently used data into the cache
 3. 监控和报警Monitoring and Alerts
 
 # 消息队列（Message Queue，MQ）
+* 定义：Middleware for asynchronous message passing in distributed systems
 * Message包含a header (metadata) and a body (actual data)
 * 生产者（Producer）：发送消息到队列的应用程序或系统。消费者（Consumer）：从队列中读取和处理消息的应用程序或系统。中间件（Broker）：管理消息队列的系统组件，负责接收、存储和分发消息
 * 常见队列：Apache Kafka、RabbitMQ
 
 # Pub-Sub
-是一种asynchronous service-to-service通信方法，在serverless和microservices architectures很流行。
+是一种asynchronous service-to-service通信方法，使用于serverless和microservices architectures。
 
 # Search
 
-# CAP（在一个分布式系统中无法同时满足一致性、可用性和分区容错性这三个特性）
+# CAP（在一个distributed system中无法同时满足一致性、可用性和分区容错性这三个特性）
 1. 一致性（Consistency）：指系统中的所有节点在同一时间具有相同的数据。
 2. 可用性（Availability）：指系统能够保证在任何时间点都能够处理客户端的请求，即系统在遇到故障或者异常情况时，仍然能够继续提供服务。
 3. 分区容错性（Partition Tolerance）：指系统能够在面临网络分区（即网络发生分隔，节点之间无法通信）的情况下仍然能够保持正常运行。
@@ -143,7 +146,6 @@ CDN是一组geographically distributed proxy servers。between client and the or
 1. 基于 HTTP/2，提供多路复用、头部压缩和双向流等特性，提升了传输效率和性能。
 2. 使用 Protocol Buffers 进行数据序列化，反序列化速度快，数据传输量小。
 3. 支持客户端到服务器、服务器到客户端的流式数据传输，适用于需要长连接、实时通信的应用场景
-
 
 # 微服务（Microservices）
 * 将应用程序拆分为小的、独立部署的服务，用HTTP/REST或消息队列交互
