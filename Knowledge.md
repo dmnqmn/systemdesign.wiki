@@ -1,7 +1,7 @@
 # DNS Domain Name System，域名系统
 Internet’s naming service ：maps human-friendly domain names to machine-readable IP addresses
 * 域名解析方法 two ways to perform a DNS query
-1. Iterative：本地 DNS 服务器从requests the root, TLD, and the authoritative servers for the IP address，直到找到域名对应的 IP
+1. Iterative：本地 DNS 服务器requests the root, TLD, and the authoritative servers for the IP address，直到找到域名对应的 IP
 2. Recursive：Client向本地 DNS 服务器发起查询请求，The local server further requests the root DNS name servers. The root name servers forward the requests to other name servers
 * DNS 缓存
 1. 本地 DNS 服务器会缓存查询结果，提高性能。采用TTL管理缓存。
