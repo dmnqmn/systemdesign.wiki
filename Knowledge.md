@@ -213,6 +213,13 @@ verify
 
 ```
 
+# 树
+* Search Tree（通常为Binary Search Tree）记模版
+* Balanced Tree：平衡树，没有任何节点以及子节点高度差超过1
+* Complete Binary Tree：完全二叉树，除了最后一层之外，每一层都完全填满
+* Full Binary Tree：满二叉树，相对的是Complete Binary Tree
+* 公共祖先：记模版
+
 # 设计原则SOLID
 1. 单一职责原则 (Single Responsibility Principle）要求一个类只负责一个功能
 2. 开闭原则 (Open-Closed Principle)应该对扩展开放，对修改关闭
