@@ -222,13 +222,13 @@ verify
 * 
 
 ```
-Bottom up
+Bottom up(站在root left right)
 def dfs(root): 明确dfs定义
     (1)if not root:
         return 0
     (2)l, r = dfs(root.left), dfs(root.right) #站在root处需要的l,r的返回信息
     (3)update 结果值
-    (4)与第一步一样，要返回【需要向上面节点传递的结果值】
+    (4)与第一步一样，要返回【需要向上面节点传递的结果值】(站在left节点处，看要给root返回什么)
 ```
 
 # 设计原则SOLID
