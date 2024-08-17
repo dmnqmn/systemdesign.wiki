@@ -213,12 +213,23 @@ verify
 
 ```
 
-# 树
+# 树(直接想两层就可以root left right来推)
 * Search Tree（通常为Binary Search Tree）记模版
 * Balanced Tree：平衡树，没有任何节点以及子节点高度差超过1
 * Complete Binary Tree：完全二叉树，除了最后一层之外，每一层都完全填满
 * Full Binary Tree：满二叉树，相对的是Complete Binary Tree
 * 公共祖先：记模版
+* 
+
+```
+Bottom up
+def dfs(root): 明确dfs定义
+    (1)if not root:
+        return 0
+    (2)l, r = dfs(root.left), dfs(root.right) #站在root处需要的l,r的返回信息
+    (3)update 结果值
+    (4)与第一步一样，要返回【需要向上面节点传递的结果值】
+```
 
 # 设计原则SOLID
 1. 单一职责原则 (Single Responsibility Principle）要求一个类只负责一个功能
