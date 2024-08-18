@@ -219,7 +219,7 @@ verify
 * Complete Binary Tree：完全二叉树，除了最后一层之外，每一层都完全填满
 * Full Binary Tree：满二叉树，相对的是Complete Binary Tree
 * 公共祖先：记模版
-* 
+* Counter计数器： 属于Collections模块，在该模块中还有常见的双端队列Duque和默认字典Defaultdict、有序字典Orderdict、namedtuple具名元组
 
 ```
 Bottom up(站在root left right)
