@@ -231,6 +231,14 @@ def dfs(root): 明确dfs定义
     (4)与第一步一样，要返回【需要向上面节点传递的结果值】(站在left节点处，看要给root返回什么)
 ```
 
+```
+NodeList
+
+快慢指针：
+（1）slow 在后面 fast在前面，fast比slow多走k步，
+（2）fast到结尾时，slow的下一个就是要处理的头节点
+```
+
 # 设计原则SOLID
 1. 单一职责原则 (Single Responsibility Principle）要求一个类只负责一个功能
 2. 开闭原则 (Open-Closed Principle)应该对扩展开放，对修改关闭
