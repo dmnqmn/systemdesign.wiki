@@ -233,6 +233,19 @@ def dfs(root): 明确dfs定义
 ```
 
 ```
+树层序遍历
+(1)q = deque()
+(2)q.append(root)
+(3)while q:
+    k = len(q) (3.1)
+    for _ in range(k): (3.2)
+        cur = q.popleft()
+        if cur.left: q.append(q.left)
+        if cur.right: q.append(q.right)
+
+```
+
+```
 NodeList
 
 快慢指针：
