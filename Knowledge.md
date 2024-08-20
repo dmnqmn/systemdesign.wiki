@@ -216,6 +216,7 @@ verify
 
 # 树(直接想两层就可以root left right来推)
 * Search Tree（通常为Binary Search Tree）记模版
+* Binary Search Tree:所有的左子树都小于root.val, 所有右子树都大于root.val
 * Balanced Tree：平衡树，没有任何节点以及子节点高度差超过1
 * Complete Binary Tree：完全二叉树，除了最后一层之外，每一层都完全填满
 * Full Binary Tree：满二叉树，相对的是Complete Binary Tree
@@ -243,6 +244,19 @@ def dfs(root): 明确dfs定义
         if cur.left: q.append(q.left)
         if cur.right: q.append(q.right)
 
+```
+
+```
+preorder traversal:
+def dfs(root):
+    if not root:
+        return
+    ans.append(root.val) # 决定了前中后
+    dfs(root.left)
+    dfs(root.right)
+ans = []
+dfs(root)
+return ans
 ```
 
 ```
