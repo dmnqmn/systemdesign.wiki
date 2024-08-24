@@ -247,6 +247,7 @@ def dfs(root): 明确dfs定义
 ```
 
 ```
+【重点】中序遍历BST可以得到升序数组（数组可以转为BST）
 preorder traversal:
 def dfs(root):
     if not root:
