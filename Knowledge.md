@@ -269,6 +269,9 @@ NodeList
 （1）slow 在后面 fast在前面，fast比slow多走k步，
 （2）fast到结尾时，slow的下一个就是要处理的头节点
 ```
+```
+DFS: （1）退出条件（2）当前要做什么，走到新的节点要做的事情，比如要把自己标记为0（3）向外走，新的递归
+```
 
 # 设计原则SOLID
 1. 单一职责原则 (Single Responsibility Principle）要求一个类只负责一个功能
