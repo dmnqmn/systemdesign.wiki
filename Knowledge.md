@@ -193,6 +193,10 @@ return l
 小顶堆：三角形中，顶点永远是最小的。nlog(n)
 大顶堆：三角形中，顶点永远是最大的。nlog(n)
 
+setattr(ListNode, "__lt__", lambda a,b:a.val < b.val) 给元素赋值属性,__lt__代表小于的属性,lambda隐匿函数
+getattr：从元素中获取某种属性 
+hasattr: 判断元素中是否包含某种属性
+
 二分思想：
 先找mid, 用极值思想确定min/max值，确定条件。
 
