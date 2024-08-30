@@ -1,3 +1,13 @@
+# back of the envelope estimation:数据规模
+*  1pb <= 1t <= 1gb <= 1mb <= 1kb = 1024bites 2的10次方
+* 1mb = 1000kb 2的20次方
+* 1gb = 1000mb 2的30次方
+* 1t = 1000gb 2的40次方
+
+时间：
+1 second = 1000 millisecond
+1 millisecond  = 1000 microsecond
+
 # YouTube
 <img width="696" alt="image" src="https://github.com/user-attachments/assets/48d830b7-ab66-43ff-b2f5-b82be73c8253">
 
