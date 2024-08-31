@@ -1,3 +1,15 @@
+## System Design考点 ：
+* 数据结构
+* 系统
+* 设计模式
+## System Design考察流程：
+
+1. function 
+1. endpoint（有些系统没有） 
+1. work flow（说重点流程）跟面试官讨论
+1. storage（有些系统没有）
+1. 技术重点（面试官会引导）
+1. deep dive（更深入的探讨，自己的理解，提出自己的见解）
 # back of the envelope estimation:数据规模
 *  1pb <= 1t <= 1gb <= 1mb <= 1kb = 1024bites 2的10次方
 * 1mb = 1000kb 2的20次方
