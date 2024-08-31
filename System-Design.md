@@ -21,6 +21,8 @@
 1 millisecond  = 1000 microsecond
 
 # WhatsApp
+## Function
+## Endpoint
 <img width="868" alt="image" src="https://github.com/user-attachments/assets/2fecec6e-a875-4a29-b572-e4423560625f">
 
 * 用户 A 已连接到 WebSocket 服务器，它向message service发送一条消息Group/A。
@@ -29,6 +31,8 @@
 * The group message handler与the group service进行通信以检索 Group/A用户的数据。retrieve data of Group/A users
 * 群消息处理器按照与WebSocket服务器相同的流程，将消息传递给各个用户。the group message handler follows the same process as a WebSocket server
 # TinyURL
+## Function
+## Endpoint
 <img width="809" alt="image" src="https://github.com/user-attachments/assets/28a7f436-36b1-4df7-9564-b8e418f2283c">
 
 * Cache：read-intensive，使用Memcached 
@@ -37,6 +41,8 @@
 * Deletion：用户可以通过请求Application servers来删除记录
 
 # Google Map
+## Function
+## Endpoint
 <img width="803" alt="image" src="https://github.com/user-attachments/assets/92c43839-4afe-49b5-aa8b-e781fa98181b">
 
 * Location finder：用于查找用户当前位置并在地图上显示的服务
