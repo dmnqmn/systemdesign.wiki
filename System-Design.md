@@ -54,6 +54,11 @@
 
 # Google Map
 ## Function
+* 用户可以在地图上定位当前位置
+* 用户也可以找到目的地位置
+* 给定出发地和目的地，系统应根据交通类型，按距离和时间推荐最佳路线
+* 选择路线后，可以实时导航。用户选择其他路线后，也可以及时通知。
+
 ## Endpoint
 <img width="803" alt="image" src="https://github.com/user-attachments/assets/92c43839-4afe-49b5-aa8b-e781fa98181b">
 
