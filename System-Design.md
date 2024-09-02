@@ -22,6 +22,13 @@
 
 # WhatsApp
 ## Function
+* 用户可以一对一交流
+* 用户也可以群组交流
+* 系统支持消息状态：如已发送、已送达和已读
+* 系统支持媒体共享，如图像、视频、音频
+* 消息存储，用户可以查阅聊天记录
+* 用户离线时依然可以获得消息，上线后可以收到消息。
+
 ## Endpoint
 <img width="868" alt="image" src="https://github.com/user-attachments/assets/2fecec6e-a875-4a29-b572-e4423560625f">
 
