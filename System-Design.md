@@ -39,7 +39,12 @@
 * 群消息处理器按照与WebSocket服务器相同的流程，将消息传递给各个用户。the group message handler follows the same process as a WebSocket server
 # TinyURL
 ## Function
+* 系统可以将长链接转为唯一的短链接
+* 访问这个短链接时，可以重定向到原始URL
+* 可以删除、更新这个短链接
+* 用户也可以设置默认的过期时间。
 ## Endpoint
+
 <img width="809" alt="image" src="https://github.com/user-attachments/assets/28a7f436-36b1-4df7-9564-b8e418f2283c">
 
 * Cache：read-intensive，使用Memcached 
