@@ -137,7 +137,8 @@ for u, v in edges:
 （2）无环：dfs(u,p) p表示父节点 u表示当前自己 v表示子节点
 dfs(u, p):# p u v
 #exit(可有可无)
-for v in g[u]:
+更新vis(u)或者g(u) # 分工明确：这一步之操作当前的点
+for v in g[u]: #这一步才去向外扩展
     if v!= p:
         dfs(v, u)
 
