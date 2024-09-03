@@ -17,8 +17,32 @@
 * 1t = 1000gb 2的40次方
 
 时间：
-1 second = 1000 millisecond
-1 millisecond  = 1000 microsecond
+* 1 second = 1000 millisecond
+* 1 millisecond  = 1000 microsecond
+* million = 1,000,000(通常以3个0为一个单位)
+* billion = 1000,000,000
+
+* RPS：Request per second
+* QPS: Query per second
+* mysql 的qps 约为1000
+* k-v 的qps 10,000
+* cache qps 100,000 ~ 1M
+
+```
+HOTEL
+1.网站上有多少hotel？5000
+2.hotel的入住率？70%
+3.入住天数？3天
+
+5000 X 0.7 / 3 = 240,000
+在数据库里产生了240,000 个entry
+假设所有query中的10% 会insert entry
+2,400, 000 访问量 => 24就是QPS 
+daily=>秒：10的5次方
+总结：算出来的是平均值，但是我们需要peak值，不能让平均值贴近数据库的极限值。如，Mysql是可以承载24的，如果是500就需要和面试官商量
+
+```
+
 
 # WhatsApp
 ## Function
