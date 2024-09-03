@@ -21,7 +21,7 @@
 * 1 millisecond  = 1000 microsecond
 * million = 1,000,000(通常以3个0为一个单位)
 * billion = 1000,000,000
-
+QPS RPS
 * RPS：Request per second
 * QPS: Query per second
 * mysql 的qps 约为1000
