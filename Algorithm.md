@@ -154,3 +154,8 @@ for ni, nj in [(i-1, j), (i+1, j), (i, j-1), (i, j+1)]: #元组列表 ni对应i-
 pairwise((-1, 0, 1, 0, -1)) pairwise迭代器 从对象中获取连续重叠对:-1 0, 0 1, 1 0, 0 -1 这些重叠对
              
 ```
+```
+BFS 分层：
+1.用size len(q)宏观的分层 
+2.deque([0, target])
+```
