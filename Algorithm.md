@@ -123,7 +123,7 @@ DFS: （1）退出条件(可以没有)（2）当前要做什么，走到新的�
 ```
 建图方法：【重点！！所有的图都可以这样建】adjacent-table临接表
 edges = [[u1, v1], [u2, v2], [u3, v3], [u4, v4]...]
-g = defaultdict(list)
+g = defaultdict(list) # 字典里面的value是数组
 for u, v in edges:
     g[u].append(v)
     g[v].append(u) # 此句有没有取决于是否有环
