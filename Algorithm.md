@@ -157,5 +157,7 @@ pairwise((-1, 0, 1, 0, -1)) pairwise迭代器 从对象中获取连续重叠对:
 ```
 BFS 分层：
 1.用size len(q)宏观的分层 
-2.deque([0, target])
+2.deque([element1, element2....]) 中只放数组
+3.q.append((0, target)) 
+tuple() 不变数组 list[]可变数组
 ```
