@@ -1,6 +1,6 @@
 # 主要算法：
-树、 图BFS和DFS、 Linked List、Two Points、Binary Search、 Stack
-其余：UnionFind、DP、Trie
+* 树、 图BFS和DFS、 Linked List、Two Points、Binary Search、 Stack
+* 其余：UnionFind、DP、Trie
 
 #  二分查找
 ``` 
