@@ -1,3 +1,7 @@
+# 主要算法：
+树、 图BFS和DFS、 Linked List、Two Points、Binary Search、 Stack
+其余：UnionFind、DP、Trie
+
 #  二分查找
 ``` 
 lower_bound (>=x) (leftmost/minimum)第一个大于等于X的位置
@@ -158,6 +162,13 @@ pairwise((-1, 0, 1, 0, -1)) pairwise迭代器 从对象中获取连续重叠对:
 BFS 分层：
 1.用size len(q)宏观的分层 
 2.deque([element1, element2....]) 中只放数组
-3.q.append((0, target)) 
+3.q.append(element1) 
 tuple() 不变数组 list[]可变数组
+```
+```
+top sort: indegree ->o-> outdegree 解锁的思想，如果有环就必定无解
+1.构造图 key:[v1,v2..] key->v
+2.计算indegree 是否能减到0，减到0证明都已解锁
+3.把indegree=0的放入queue中
+拓扑结构是从外往里缩进解锁，只有把外层的都解决了再往里缩进，像洋葱
 ```
