@@ -4,6 +4,7 @@
 
 #  二分查找
 ``` 
+不断的缩小区间，直到r=l
 lower_bound (>=x) (leftmost/minimum)第一个大于等于X的位置
 l, r = 0, n-1
 while l < r:
@@ -13,18 +14,25 @@ while l < r:
 return l
 
 upper_bound (>x) (rightmost/maximum) 第一个大于X的位置，而不是X的位置，所以可能答案要l-1
-l, r = 0, n
+l, r = 0, n (有可能要往回退一个l-1,因此要使得范围到n)
 while l < r:
     mid = l+r>>1
     if arr[mid] <= target: l = mid+1
     else: r = mid
 return l
+
+二分思想：数据具有**单调性**
+（1）问什么猜什么先找mid。确定使用lower_bound还是upper_bound时，以问题中的左半部分为主。
+（2）用极值思想确定min/max值，确定l r。
+（3）check():符合条件的合法函数
+
 ```
 
 # 算法技巧
 ```
 向上除 (a+b-1)/b
 求极值时：例如最大绝对值差，往往要求最小值最大值。
+快速求数组和：前缀和数组，sm=[0]用1bace
 ```
 
 # 时间复杂度
@@ -45,8 +53,6 @@ setattr(ListNode, "__lt__", lambda a,b:a.val < b.val) 给元素赋值属性,__lt
 getattr：从元素中获取某种属性 
 hasattr: 判断元素中是否包含某种属性
 
-二分思想：
-先找mid, 用极值思想确定min/max值，确定条件。
 
 栈stack：
 loop，栈将不符合的值pop，push。
