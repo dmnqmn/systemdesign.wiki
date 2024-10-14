@@ -54,7 +54,8 @@ daily=>秒：10的5次方
 * 用户离线时依然可以获得消息，上线后可以收到消息。
 
 ## Endpoint
-<img width="868" alt="image" src="https://github.com/user-attachments/assets/2fecec6e-a875-4a29-b572-e4423560625f">
+<img width="809" alt="image" src="https://github.com/user-attachments/assets/c783ed7b-18b0-4bb7-a6fc-65ef92590d5a">
+
 
 * 用户 A 已连接到 WebSocket 服务器，它向message service发送一条消息Group/A。
 * message service将消数据送到 Kafka。消息将保存在那里以供进一步处理。In Kafka, a group can be a topic, and the senders and receivers can be producers and consumers, respectively
