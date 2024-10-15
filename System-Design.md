@@ -152,6 +152,11 @@ Graph Building：对UI的呈现，把数据变成图
 <img width="880" alt="image" src="https://github.com/user-attachments/assets/eda9a81c-beaa-4808-b58d-aa43576fdf8e">
 
 # Web Crawler
+<img width="935" alt="image" src="https://github.com/user-attachments/assets/da4540f6-8eb0-488c-b6aa-7b4b47c1492c">
+
+# Quora
+<img width="831" alt="image" src="https://github.com/user-attachments/assets/c88cb377-db4b-48a3-ac4b-0b05b41a0527">
+
 
 
 
