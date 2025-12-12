@@ -23,6 +23,10 @@ LangChain v1 基于 **LangGraph** 构建，将 Agent 表达为 **状态图（Sta
 pip install langchain langchain-openai langchain-anthropic langgraph
 ```
 
+创建虚拟环境：python3 -m venv myenv
+启动虚拟环境：source myenv/bin/activate
+退出虚拟环境：deactivate
+
 LangChain 采用模块化设计，各模型提供商（如 OpenAI、Anthropic）需单独安装对应集成包。
 
 ### 2. 初始化模型
