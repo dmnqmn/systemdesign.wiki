@@ -30,7 +30,7 @@ pip install langchain langchain-openai langchain-anthropic langgraph
 LangChain 采用模块化设计，各模型提供商（如 OpenAI、Anthropic）需单独安装对应集成包。
 
 ### 2. 初始化模型
-LangChain 支持两种方式指定模型：
+LangChain 支持两种方式指定模型：（指定 agent可以调用哪个模型）
 
 #### 字符串标识（自动推断）
 ```python
